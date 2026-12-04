@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Indsamling</title>
+<meta name="theme-color" content="#12355b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Indsamling">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikoner/icon-192.png">
+<link rel="apple-touch-icon" href="ikoner/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <button id="btnBack" class="topbtn tb-back" aria-label="Tilbage" hidden>‹</button>
+  <button id="btnHome" class="topbtn" aria-label="Til forsiden" hidden>Hjem</button>
+  <div id="titles"><div id="title">Indsamling</div><div id="subtitle"></div></div>
+  <div id="sync" class="syncbadge" hidden aria-label="Filer der venter på at blive sendt"></div>
+</header>
+<div id="updateBar" hidden>
+  <span>Der er en ny version af appen. Det, du har lagt op, bevares.</span>
+  <button id="btnUpdate">Opdater nu</button>
+</div>
+<main id="main"></main>
+
+<!-- Filviser -->
+<div id="viser" class="overlay" hidden>
+  <div class="vbar"><button id="pvLuk" class="vbtn vclose">Luk</button><div id="vtitle"></div></div>
+  <img id="pvImg" alt="" hidden>
+  <div id="pvAndet" hidden>
+    <div id="pvInfo"></div>
+    <a id="pvLink" class="btn yellow" target="_blank" rel="noopener">Åbn filen</a>
+  </div>
+</div>
+
+<!-- Dialog -->
+<div id="dialog" class="overlay dim" hidden>
+  <div class="dbox"><div id="dText"></div><input id="dInput" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" hidden><div id="dBtns"></div></div>
+</div>
+<div id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="zip.js"></script>
+<script src="backend.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
