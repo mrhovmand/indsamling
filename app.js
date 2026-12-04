@@ -4,7 +4,7 @@
  * Alt, man lægger op, gemmes først lokalt i en kø og sendes, når der er dækning.
  */
 "use strict";
-const APP_VERSION = "0.1.1";
+const APP_VERSION = "0.1.2";
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const erArtifact = () => !!(window.claude && typeof window.claude.use === "function");
@@ -148,11 +148,16 @@ function vKode(v) {
 }
 function vProjekt() {
   const f = fremdrift(P, (k) => filerI(k).length);
-  return `<div class="card">${bjaelke(f)}<div class="muted small">Tryk på en kategori og læg filerne op. Findes noget ikke, markerer du det – så ved vi, at det ikke mangler.</div></div>
-  <div class="list">${KATEGORIER.map((k, i) => {
+  const raekke = (k) => {
     const s = katStatus(k, P, filerI(k.id).length);
-    return `<button class="row${s.klar ? " klar" : ""}" data-a="kategori" data-kat="${k.id}"><span class="nr">${i + 1}</span><div class="main"><div class="name">${esc(k.navn)}</div></div><span class="badge ${s.cls}">${s.klar && s.cls === "b-ok" ? "✓ " : ""}${s.tekst}</span><span class="chev">›</span></button>`;
-  }).join("")}</div>
+    return `<button class="row${s.klar ? " klar" : ""}" data-a="kategori" data-kat="${k.id}"><span class="nr">${k.vigtig ? "★" : ""}</span><div class="main"><div class="name">${esc(k.navn)}</div></div><span class="badge ${s.cls}">${s.klar && s.cls === "b-ok" ? "✓ " : ""}${s.tekst}</span><span class="chev">›</span></button>`;
+  };
+  return `<div class="card">${bjaelke(f)}<div class="muted small">Start med dem, der har en stjerne ★. Findes noget ikke, markerer du det inde i kategorien – så ved vi, at det ikke mangler.</div></div>
+  ${GRUPPER.map((g) => {
+    const ks = KATEGORIER.filter((k) => k.gruppe === g.id); if (!ks.length) return "";
+    const kraev = ks.filter((k) => !k.valgfri), klar = kraev.filter((k) => katStatus(k, P, filerI(k.id).length).klar).length;
+    return `<h2 class="gruppe"><span>${esc(g.navn)}</span>${kraev.length ? `<span class="gtal${klar === kraev.length ? " ok" : ""}">${klar} af ${kraev.length}</span>` : ""}</h2><div class="list">${ks.map(raekke).join("")}</div>`;
+  }).join("")}
   <div id="syncInfo"></div>`;
 }
 function vKategori(k) {

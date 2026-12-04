@@ -59,8 +59,12 @@ h2{font-size:20px;margin:22px 4px 8px}
 .row .name{font-weight:700;font-size:19px}
 .row .sub{font-size:14px;color:var(--muted)}
 .row .chev{font-size:26px;color:var(--muted)}
-.row .nr{flex:none;width:34px;height:34px;border-radius:50%;background:#e5eaf0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.row .nr{flex:none;width:34px;height:34px;border-radius:50%;background:#e5eaf0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:var(--blue)}
 .row.klar .nr{background:var(--greenbg);color:var(--green)}
+.row .nr:empty{background:none}
+h2.gruppe{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:26px}
+.gtal{font-size:15px;font-weight:700;color:var(--muted)}
+.gtal.ok{color:var(--green)}
 
 .badge{flex:none;display:inline-block;font-size:14px;font-weight:700;border-radius:8px;padding:3px 8px;white-space:nowrap}
 .b-prop{background:var(--orangebg);color:var(--orange);border:1px solid #e0b46a}
