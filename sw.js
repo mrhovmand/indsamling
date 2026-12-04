@@ -4,7 +4,7 @@
  * beskeden "Der er en ny version". Filer i kø og gemte projekter ligger i
  * IndexedDB og røres ALDRIG af service workeren.
  */
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const SHELL_CACHE = "indsamling-app-" + VERSION;
 const SHELL = [
   "./", "index.html", "style.css", "app.js", "data.js", "zip.js", "backend.js", "config.js", "manifest.webmanifest",

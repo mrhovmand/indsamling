@@ -4,7 +4,7 @@
  * Alt, man lægger op, gemmes først lokalt i en kø og sendes, når der er dækning.
  */
 "use strict";
-const APP_VERSION = "0.1.0";
+const APP_VERSION = "0.1.1";
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const erArtifact = () => !!(window.claude && typeof window.claude.use === "function");
